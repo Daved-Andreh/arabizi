@@ -42,7 +42,7 @@
     }
   },
   "bin": {
-    "arabizi": "./dist/cli.js"
+    "arabizi": "dist/cli.js"
   },
   "files": [
     "dist"
