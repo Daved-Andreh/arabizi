@@ -1,0 +1,67 @@
+{
+  "name": "arabizi",
+  "version": "0.1.0",
+  "description": "Convert Arabizi (Arabic chat alphabet / Franco-Arabic) to Arabic script and back. Offline, zero dependencies, dialect-aware (Levantine, Gulf, Egyptian).",
+  "keywords": [
+    "arabizi",
+    "arabic",
+    "franco-arabic",
+    "arabish",
+    "transliteration",
+    "romanization",
+    "lebanese",
+    "levantine",
+    "gulf",
+    "egyptian",
+    "chat",
+    "nlp",
+    "chatbot"
+  ],
+  "license": "MIT",
+  "author": "Daved Andreh (https://github.com/Daved-Andreh)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Daved-Andreh/arabizi.git"
+  },
+  "bugs": "https://github.com/Daved-Andreh/arabizi/issues",
+  "homepage": "https://github.com/Daved-Andreh/arabizi#readme",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "bin": {
+    "arabizi": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "vitest": "^2.1.9"
+  }
+}
