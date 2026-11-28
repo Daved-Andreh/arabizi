@@ -8,7 +8,7 @@ version = "0.2.0"
 description = "Convert Arabizi (Arabic chat alphabet / Franco-Arabic) to Arabic script and back. Offline, zero dependencies, dialect-aware."
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 authors = [{ name = "Daved Andreh" }]
 keywords = ["arabizi", "arabic", "franco-arabic", "transliteration", "romanization", "lebanese", "levantine", "gulf", "egyptian", "nlp", "chatbot"]
 classifiers = [
