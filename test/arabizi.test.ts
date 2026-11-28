@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { COMMON, EGYPTIAN, GULF, NAMES } from '../src/lexicon.js';
+import { COMMON, EGYPTIAN, GULF, LEBANESE, NAMES } from '../src/lexicon.js';
 import { ENGLISH_WORDS } from '../src/english.js';
 import cases from './cases.json';
 import { arabiziScore, isArabizi, romanizeWord, toArabic, toArabizi, transliterateWord } from '../src/index.js';
@@ -119,7 +119,11 @@ describe('detection', () => {
 });
 
 describe('lexicon hygiene', () => {
-  const all = [...COMMON, ...NAMES, ...GULF, ...EGYPTIAN];
+  const all = [...COMMON, ...LEBANESE, ...NAMES, ...GULF, ...EGYPTIAN];
+  it('keeps common and lebanese separate (no word in both)', () => {
+    const lebanese = new Set(LEBANESE.map(([ar]) => ar));
+    expect(COMMON.map(([ar]) => ar).filter((ar) => lebanese.has(ar))).toEqual([]);
+  });
   it('has lowercase spellings only', () => {
     for (const [, ...variants] of all) for (const v of variants) expect(v).toBe(v.toLowerCase());
   });
@@ -128,7 +132,7 @@ describe('lexicon hygiene', () => {
     expect(clash).toEqual([]);
   });
   it('does not map the same spelling to two words within one list', () => {
-    for (const list of [COMMON, NAMES, GULF, EGYPTIAN]) {
+    for (const list of [COMMON, LEBANESE, NAMES, GULF, EGYPTIAN]) {
       const seen = new Map<string, string>();
       const dupes: string[] = [];
       for (const [ar, ...variants] of list) {

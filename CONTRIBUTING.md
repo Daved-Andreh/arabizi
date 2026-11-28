@@ -19,7 +19,18 @@ All words live in one file: [`data/lexicon.json`](data/lexicon.json). Each line 
 - **First item:** the Arabic, the way people write it.
 - **Then:** the Arabizi spellings people actually type, in lowercase. **The first spelling is used for Arabic → Arabizi**, so put the most common one first.
 
-The file has four lists: `common` (all dialects, mostly Levantine), `names`, `gulf` and `egyptian`.
+The file has five lists:
+
+| List | What goes in it | Example |
+| --- | --- | --- |
+| `common` | Words used the same way across dialects | `marhaba` مرحبا, `inshallah`, `shukran`, `ana` |
+| `lebanese` | Lebanese / Levantine words | `shou` شو, `halla2` هلق, `te2berni`, `man2oushe` |
+| `names` | First names | `fadi` فادي |
+| `gulf` | Gulf words | `shlonak` شلونك |
+| `egyptian` | Egyptian words | `ezayak` ازيك |
+
+Not sure? If Gulf and Egyptian speakers use the word too, it's `common`; if it sounds Lebanese, it's `lebanese`.
+When a spelling appears in more than one list, the list for the chosen dialect wins.
 
 | You want to… | Do this |
 | --- | --- |

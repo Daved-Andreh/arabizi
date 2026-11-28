@@ -1,4 +1,4 @@
-import { COMMON, EGYPTIAN, GULF, NAMES, type LexiconEntry } from './lexicon.js';
+import { COMMON, EGYPTIAN, GULF, LEBANESE, NAMES, type LexiconEntry } from './lexicon.js';
 import { normalizeArabicKey } from './tokenize.js';
 import type { Dialect } from './types.js';
 
@@ -14,9 +14,11 @@ export interface LexiconIndex {
 const cache = new Map<Dialect, LexiconIndex>();
 
 function order(dialect: Dialect): LexiconEntry[][] {
-  if (dialect === 'gulf') return [GULF, COMMON, NAMES, EGYPTIAN];
-  if (dialect === 'egyptian') return [EGYPTIAN, COMMON, NAMES, GULF];
-  return [COMMON, NAMES, GULF, EGYPTIAN];
+  // The chosen dialect's list comes first, so it wins when a spelling appears in several lists.
+  if (dialect === 'gulf') return [GULF, COMMON, NAMES, LEBANESE, EGYPTIAN];
+  if (dialect === 'egyptian') return [EGYPTIAN, COMMON, NAMES, LEBANESE, GULF];
+  if (dialect === 'msa') return [COMMON, NAMES, LEBANESE, GULF, EGYPTIAN];
+  return [LEBANESE, COMMON, NAMES, GULF, EGYPTIAN];
 }
 
 export function getLexicon(dialect: Dialect): LexiconIndex {

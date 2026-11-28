@@ -32,7 +32,7 @@ broken English. Most existing tools are research models, online APIs, or single-
 
 - **Both directions**: Arabizi → Arabic and Arabic → Arabizi
 - **Dialect-aware**: Levantine (default), Gulf, Egyptian, MSA. `8` is غ in Beirut and ق in Kuwait; `g` is ج or ق.
-- **Dictionary + rules**: 600+ common chat words, names and Lebanese French (`merci`, `cava`) in 1,800+ spellings people actually type, plus a rule engine for everything else
+- **Dictionary + rules**: 600+ chat words in separate common, Lebanese, Gulf, Egyptian and names lists, including Lebanese French (`merci`, `cava`) in 1,800+ spellings people actually type, plus a rule engine for everything else
 - **Mixed text friendly**: keeps English words, URLs, emails, @mentions, #hashtags and numbers like `3pm` untouched
 - **Handles chat habits**: `kteeeeer` → كتير, `el bet` → البيت, `w enta` → وانت, `3al bet` → عالبيت
 - **Detection**: `isArabizi()` tells you whether a message is Arabizi before you route it

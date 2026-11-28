@@ -19,6 +19,7 @@ def _load_data() -> dict:
 
 _DATA = _load_data()
 COMMON: List[List[str]] = _DATA["common"]
+LEBANESE: List[List[str]] = _DATA["lebanese"]
 NAMES: List[List[str]] = _DATA["names"]
 GULF: List[List[str]] = _DATA["gulf"]
 EGYPTIAN: List[List[str]] = _DATA["egyptian"]
@@ -39,11 +40,14 @@ class _Lexicon:
 
 
 def _order(dialect: str):
+    # The chosen dialect's list comes first, so it wins when a spelling appears in several lists.
     if dialect == "gulf":
-        return [GULF, COMMON, NAMES, EGYPTIAN]
+        return [GULF, COMMON, NAMES, LEBANESE, EGYPTIAN]
     if dialect == "egyptian":
-        return [EGYPTIAN, COMMON, NAMES, GULF]
-    return [COMMON, NAMES, GULF, EGYPTIAN]
+        return [EGYPTIAN, COMMON, NAMES, LEBANESE, GULF]
+    if dialect == "msa":
+        return [COMMON, NAMES, LEBANESE, GULF, EGYPTIAN]
+    return [LEBANESE, COMMON, NAMES, GULF, EGYPTIAN]
 
 
 @lru_cache(maxsize=None)
