@@ -178,7 +178,10 @@ export function transliterateWord(word: string, dialect: Dialect = 'levantine'):
 }
 
 const ARTICLE = new Set(['el', 'al', 'il', 'l', 'll']);
-const ATTACHING: Record<string, string> = { w: 'و', wa: 'و', b: 'ب', bi: 'ب', f: 'ف', '3al': 'عال', '3a': 'ع' };
+const ATTACHING: Record<string, string> = {
+  w: 'و', wa: 'و', b: 'ب', bi: 'ب', f: 'ف', '3al': 'عال', '3a': 'ع',
+  bel: 'بال', bil: 'بال', fel: 'بال', fil: 'بال', wel: 'وال', wil: 'وال', lal: 'لل',
+};
 const PREFIXES: Array<[string, string]> = [
   ['wel', 'وال'], ['wil', 'وال'], ['bel', 'بال'], ['bil', 'بال'], ['fel', 'بال'], ['fil', 'بال'],
   ['3al', 'عال'], ['el', 'ال'], ['al', 'ال'], ['il', 'ال'], ['l', 'ال'],

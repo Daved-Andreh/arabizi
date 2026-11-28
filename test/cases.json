@@ -1,0 +1,52 @@
+{
+  "_comment": "Shared by the JavaScript and Python test suites. Add a case for every wrong conversion you fix.",
+  "toArabic": [
+    ["kifak, shou 3am ta3mel?", "كيفك، شو عم تعمل؟"],
+    ["marhaba habibi, wenak?", "مرحبا حبيبي، وينك؟"],
+    ["ana mni7 el7amdella, w enta?", "انا منيح الحمد لله، وانت؟"],
+    ["bade rou7 3al bet ba3den", "بدي روح عالبيت بعدين"],
+    ["yalla bas khalas, bshoufak bukra inshallah", "يلا بس خلص، بشوفك بكرا إن شاء الله"],
+    ["mabsout ktir lyom", "مبسوط كتير اليوم"],
+    ["el sayyara jdide w 7elwe ktir", "السيارة جديدة وحلوة كتير"],
+    ["wallah ma ba3ref shi", "والله ما بعرف شي"],
+    ["msh 3aref shou baddo", "مش عارف شو بدو"],
+    ["b7ebak ya 2albe", "بحبك يا قلبي"],
+    ["kteeeeer 7elo", "كتير حلو"],
+    ["sa3ah w nos", "ساعة ونوس"],
+    ["dakhlak shou sar ma3ak mbere7?", "دخلك شو صار معك مبارح؟"],
+    ["te2berni ya 3omre, eshta2tellak ktir", "تقبرني يا عمري، اشتقتلك كتير"],
+    ["yalla mnetla2a bel day3a 3al ghada", "يلا منتلاقى بالضيعة عالغدا"],
+    ["ma ba3ref eza ra7 ellak bukra, khabberne", "ما بعرف اذا رح قلك بكرا، خبرني"],
+    ["bade man2oushe za3tar w kase shay", "بدي منقوشة زعتر وكاسة شاي"],
+    ["fadi w rami jeyin ba3d sa3a", "فادي ورامي جايين بعد ساعة"],
+    ["mabrouk 3a2belak ya habibi", "مبروك عقبالك يا حبيبي"],
+    ["ma3lesh ma ana msh fade halla2", "معلش ما انا مش فاضي هلق"],
+    ["merci ktir, cava?", "ميرسي كتير، سافا؟"],
+    ["lezem rou7 3al dawem bakkir", "لازم روح عالدوام بكير"],
+    ["el kahraba ma2tou3a mn el sob7", "الكهربا مقطوعة من الصبح"],
+    ["shou el a5bar? kello tamem?", "شو الاخبار؟ كلو تمام؟"],
+    ["ahlan w sahlan bi lebnen", "اهلا وسهلا بلبنان"],
+    ["el meeting ba3d el dohr, ok?", "el meeting بعد الضهر، ok?"],
+    ["check https://example.com w @rami", "check https://example.com و @rami"],
+    ["ana jeye 3pm", "انا جاي 3pm"]
+  ],
+  "toArabicGulf": [
+    ["shlonak? zein wayed", "شلونك؟ زين وايد"],
+    ["8al galbi", "قال قلبي"]
+  ],
+  "toArabizi": [
+    ["كيفك، شو عم تعمل؟", "kifak, shou 3am ta3mel?"],
+    ["مرحبا حبيبي", "marhaba 7abibi"],
+    ["إن شاء الله منشوف بعض بكرا", "inshallah menshouf b3d bukra"],
+    ["الحمد لله", "el7amdella"],
+    ["دخلك شو صار معك مبارح؟", "dakhlak shou sar ma3ak mbere7?"],
+    ["مبروك عقبالك", "mabrouk 3a2belak"],
+    ["بدي منقوشة زعتر", "bade man2oushe za3tar"],
+    ["الكهربا مقطوعة", "elkahraba ma2tou3a"],
+    ["عندي ٣ ولاد؟", "3ande 3 wled?"]
+  ],
+  "toArabiziGulf": [
+    ["قلبي معك", "galbi ma3ak"],
+    ["قهوة", "gahwa"]
+  ]
+}

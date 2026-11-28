@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>arabizi: Arabizi ↔ Arabic converter</title>
+<meta name="description" content="Type Arabizi (kifak, shou 3am ta3mel?) and see Arabic script instantly. Free, open source, works offline. Levantine, Gulf and Egyptian.">
+<meta property="og:title" content="arabizi: Arabizi ↔ Arabic converter">
+<meta property="og:description" content="kifak, shou 3am ta3mel? → كيفك، شو عم تعمل؟ Free and open source.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='80'>ع</text></svg>">
+<style>
+  :root {
+    --bg: #faf8f5; --card: #ffffff; --ink: #1c1b19; --muted: #6b675f; --line: #e6e1d8;
+    --accent: #0f766e; --accent-ink: #ffffff; --chip: #f1ede6;
+    --ar: "Noto Naskh Arabic", "Geeza Pro", "Segoe UI", Tahoma, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #151412; --card: #1e1d1a; --ink: #f1ede6; --muted: #a39e94; --line: #34312c; --accent: #2dd4bf; --accent-ink: #0b2a27; --chip: #2a2824; }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 40px 20px 64px; }
+  header h1 { font-size: 34px; line-height: 1.15; margin: 0 0 8px; letter-spacing: -0.02em; }
+  header h1 span { font-family: var(--ar); font-weight: 600; color: var(--accent); }
+  header p { margin: 0; color: var(--muted); max-width: 640px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 28px 0 12px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--card); }
+  .seg button { border: 0; background: transparent; color: var(--ink); padding: 8px 14px; font: inherit; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+  select { max-width: 100%; font: inherit; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+  label.inline { color: var(--muted); font-size: 14px; display: inline-flex; gap: 6px; align-items: center; }
+  .panes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 720px) { .panes { grid-template-columns: 1fr; } header h1 { font-size: 28px; } }
+  .pane { background: var(--card); border: 1px solid var(--line); border-radius: 14px; display: flex; flex-direction: column; min-height: 220px; }
+  .pane .head { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+  textarea, .out { font-family: inherit; flex: 1; border: 0; background: transparent; color: var(--ink); padding: 14px; font-size: 20px; line-height: 1.6; resize: vertical; outline: none; min-height: 170px; }
+  .out { white-space: pre-wrap; word-break: break-word; }
+  [dir="rtl"] { font-family: var(--ar); font-size: 24px; }
+  .btn { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 8px; padding: 5px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+  .btn:hover { border-color: var(--accent); }
+  .examples { margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .examples button { border: 0; background: var(--chip); color: var(--ink); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 14px; cursor: pointer; }
+  .report { margin-top: 18px; padding: 14px 16px; border: 1px dashed var(--line); border-radius: 12px; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .report p { margin: 0; color: var(--muted); font-size: 14px; }
+  .report a { background: var(--accent); color: var(--accent-ink); text-decoration: none; padding: 8px 14px; border-radius: 10px; font-weight: 600; font-size: 14px; }
+  section { margin-top: 40px; }
+  h2 { font-size: 18px; margin: 0 0 10px; }
+  pre { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; overflow-x: auto; font-size: 14px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+  .grid div { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; display: flex; justify-content: space-between; }
+  .grid b { font-family: ui-monospace, monospace; }
+  .grid span { font-family: var(--ar); font-size: 20px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 14px; display: flex; gap: 16px; flex-wrap: wrap; }
+  footer a, section a { color: var(--accent); }
+  .badge { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>arabizi <span>عربيزي</span></h1>
+    <p>Type Arabic the way you text it (<em>kifak, shou 3am ta3mel?</em>) and get Arabic script instantly, or go the other way.
+       Free, open source, and nothing leaves your browser.</p>
+  </header>
+
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Direction">
+      <button id="dir-ar" aria-pressed="true">Arabizi → Arabic</button>
+      <button id="dir-az" aria-pressed="false">Arabic → Arabizi</button>
+    </div>
+    <select id="dialect" aria-label="Dialect">
+      <option value="levantine">Levantine (Lebanon, Syria, Jordan, Palestine)</option>
+      <option value="gulf">Gulf</option>
+      <option value="egyptian">Egyptian</option>
+      <option value="msa">Standard Arabic</option>
+    </select>
+    <label class="inline" id="style-wrap" hidden><input type="checkbox" id="letters"> letters instead of digits (h, kh)</label>
+  </div>
+
+  <div class="panes">
+    <div class="pane">
+      <div class="head"><span id="in-label">Arabizi</span><button class="btn" id="clear">Clear</button></div>
+      <textarea id="input" spellcheck="false" autocomplete="off" aria-label="Input">kifak, shou 3am ta3mel? yalla bshoufak bukra inshallah</textarea>
+    </div>
+    <div class="pane">
+      <div class="head"><span id="out-label">Arabic</span><button class="btn" id="copy">Copy</button></div>
+      <div class="out" id="output" dir="rtl" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="examples" id="examples"></div>
+
+  <div class="report">
+    <p>A word came out wrong? Tell us and it gets fixed for everyone. No coding needed.</p>
+    <a id="report" href="https://github.com/Daved-Andreh/arabizi/issues/new" target="_blank" rel="noopener">Report a wrong conversion</a>
+  </div>
+
+  <section>
+    <h2>Use it in your code</h2>
+<pre><code>npm install arabizi                 # JavaScript / TypeScript
+pip install arabizi-converter       # Python
+
+import { toArabic } from 'arabizi';
+toArabic('kifak, shou 3am ta3mel?');   // 'كيفك، شو عم تعمل؟'
+
+from arabizi import to_arabic
+to_arabic("shlonak? zein wayed", dialect="gulf")</code></pre>
+  </section>
+
+  <section>
+    <h2>The digits</h2>
+    <div class="grid">
+      <div><b>2</b><span>ق ء</span></div><div><b>3</b><span>ع</span></div><div><b>3'</b><span>غ</span></div>
+      <div><b>5</b><span>خ</span></div><div><b>6</b><span>ط</span></div><div><b>7</b><span>ح</span></div>
+      <div><b>8</b><span>غ ق</span></div><div><b>9</b><span>ص</span></div><div><b>sh</b><span>ش</span></div>
+    </div>
+  </section>
+
+  <footer>
+    <a href="https://github.com/Daved-Andreh/arabizi">GitHub</a>
+    <a href="https://www.npmjs.com/package/arabizi">npm</a>
+    <a href="https://pypi.org/project/arabizi-converter/">PyPI</a>
+    <a href="https://github.com/Daved-Andreh/arabizi/blob/main/CONTRIBUTING.md">Add words</a>
+    <span class="badge">MIT licensed · made in Lebanon</span>
+  </footer>
+</main>
+
+<script src="index.global.js"></script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const input = $('input'), output = $('output'), dialect = $('dialect'), letters = $('letters');
+  let toArabicMode = true;
+
+  const EXAMPLES = {
+    ar: ['kifak, shou 3am ta3mel?', 'te2berni ya 3omre, eshta2tellak ktir', 'yalla mnetla2a bel day3a 3al ghada',
+         'bade man2oushe za3tar w kase shay', 'el meeting ba3d el dohr, ok?', 'shlonak? zein wayed'],
+    az: ['كيفك، شو عم تعمل؟', 'إن شاء الله منشوف بعض بكرا', 'مبروك عقبالك', 'بدي منقوشة زعتر'],
+  };
+
+  function convert() {
+    const opts = { dialect: dialect.value };
+    let out = '';
+    try {
+      out = toArabicMode
+        ? Arabizi.toArabic(input.value, opts)
+        : Arabizi.toArabizi(input.value, { ...opts, style: letters.checked ? 'letters' : 'digits' });
+    } catch (e) { out = ''; console.error(e); }
+    output.textContent = out;
+    const title = 'Wrong conversion: ' + input.value.slice(0, 60);
+    const body = [
+      '**I typed:**', '```', input.value, '```',
+      '**I got:**', '```', out, '```',
+      '**It should be:**', '```', '(write the correct version here)', '```',
+      '', 'Direction: ' + (toArabicMode ? 'Arabizi → Arabic' : 'Arabic → Arabizi') + ' · Dialect: ' + dialect.value,
+    ].join('\n');
+    $('report').href = 'https://github.com/Daved-Andreh/arabizi/issues/new?labels=wrong+conversion&title=' +
+      encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
+  }
+
+  function setMode(arabic) {
+    toArabicMode = arabic;
+    $('dir-ar').setAttribute('aria-pressed', String(arabic));
+    $('dir-az').setAttribute('aria-pressed', String(!arabic));
+    $('in-label').textContent = arabic ? 'Arabizi' : 'Arabic';
+    $('out-label').textContent = arabic ? 'Arabic' : 'Arabizi';
+    input.dir = arabic ? 'ltr' : 'rtl';
+    output.dir = arabic ? 'rtl' : 'ltr';
+    $('style-wrap').hidden = arabic;
+    const ex = $('examples'); ex.innerHTML = '';
+    for (const t of EXAMPLES[arabic ? 'ar' : 'az']) {
+      const b = document.createElement('button'); b.textContent = t; b.dir = 'auto';
+      b.onclick = () => { input.value = t; convert(); };
+      ex.appendChild(b);
+    }
+  }
+
+  $('dir-ar').onclick = () => { if (!toArabicMode) { const o = output.textContent; setMode(true); input.value = o || input.value; convert(); } };
+  $('dir-az').onclick = () => { if (toArabicMode) { const o = output.textContent; setMode(false); input.value = o || input.value; convert(); } };
+  $('clear').onclick = () => { input.value = ''; convert(); input.focus(); };
+  $('copy').onclick = async () => {
+    try { await navigator.clipboard.writeText(output.textContent); $('copy').textContent = 'Copied'; setTimeout(() => ($('copy').textContent = 'Copy'), 1200); } catch {}
+  };
+  input.addEventListener('input', convert);
+  dialect.addEventListener('change', convert);
+  letters.addEventListener('change', convert);
+
+  const q = new URLSearchParams(location.search).get('q');
+  if (q) input.value = q;
+  setMode(true);
+  convert();
+})();
+</script>
+</body>
+</html>

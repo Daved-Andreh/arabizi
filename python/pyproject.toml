@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "arabizi-converter"
+version = "0.2.0"
+description = "Convert Arabizi (Arabic chat alphabet / Franco-Arabic) to Arabic script and back. Offline, zero dependencies, dialect-aware."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [{ name = "Daved Andreh" }]
+keywords = ["arabizi", "arabic", "franco-arabic", "transliteration", "romanization", "lebanese", "levantine", "gulf", "egyptian", "nlp", "chatbot"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Natural Language :: Arabic",
+  "Topic :: Text Processing :: Linguistic",
+  "License :: OSI Approved :: MIT License",
+]
+
+[project.urls]
+Homepage = "https://github.com/Daved-Andreh/arabizi"
+Demo = "https://daved-andreh.github.io/arabizi/"
+Issues = "https://github.com/Daved-Andreh/arabizi/issues"
+
+[project.scripts]
+arabizi = "arabizi.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/arabizi"]

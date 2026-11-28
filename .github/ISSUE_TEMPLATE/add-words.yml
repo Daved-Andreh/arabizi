@@ -1,0 +1,26 @@
+name: Add words
+description: Suggest words or spellings the converter should know
+title: "Add words: "
+labels: ["dictionary", "good first issue"]
+body:
+  - type: textarea
+    id: words
+    attributes:
+      label: Words
+      description: One per line, Arabic then the spellings people type.
+      placeholder: |
+        مبسوط — mabsout, mabsoot
+        شلونك — shlonak, shlonik
+    validations:
+      required: true
+  - type: dropdown
+    id: dialect
+    attributes:
+      label: Dialect
+      options: [Levantine, Gulf, Egyptian, Standard Arabic, Other]
+  - type: checkboxes
+    id: pr
+    attributes:
+      label: Want to add them yourself?
+      options:
+        - label: I'd like to open a pull request (see CONTRIBUTING.md, it takes 5 minutes in the browser)

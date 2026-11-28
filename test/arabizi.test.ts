@@ -1,7 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { COMMON, EGYPTIAN, GULF } from '../src/lexicon.js';
+import { COMMON, EGYPTIAN, GULF, NAMES } from '../src/lexicon.js';
 import { ENGLISH_WORDS } from '../src/english.js';
+import cases from './cases.json';
 import { arabiziScore, isArabizi, romanizeWord, toArabic, toArabizi, transliterateWord } from '../src/index.js';
+
+describe('shared cases (test/cases.json)', () => {
+  it.each(cases.toArabic)('toArabic: %s', (input, expected) => expect(toArabic(input)).toBe(expected));
+  it.each(cases.toArabicGulf)('toArabic gulf: %s', (input, expected) => expect(toArabic(input, { dialect: 'gulf' })).toBe(expected));
+  it.each(cases.toArabizi)('toArabizi: %s', (input, expected) => expect(toArabizi(input)).toBe(expected));
+  it.each(cases.toArabiziGulf)('toArabizi gulf: %s', (input, expected) => expect(toArabizi(input, { dialect: 'gulf' })).toBe(expected));
+});
 
 describe('toArabic', () => {
   const cases: Array<[string, string]> = [
@@ -88,7 +96,7 @@ describe('toArabizi', () => {
   });
 
   it('converts Arabic-Indic digits and punctuation', () => {
-    expect(toArabizi('عندي ٣ ولاد؟')).toBe('3ande 3 wlad?');
+    expect(toArabizi('عندي ٣ ولاد؟')).toBe('3ande 3 wled?');
   });
 
   it('supports custom words', () => {
@@ -106,12 +114,12 @@ describe('detection', () => {
     expect(isArabizi('see you at 3pm on the 2nd')).toBe(false);
   });
   it('reports the words it recognised', () => {
-    expect(arabiziScore('ana 3am ekol pizza').arabiziWords).toEqual(['ana', '3am']);
+    expect(arabiziScore('ana 3am ekol pizza').arabiziWords).toEqual(['ana', '3am', 'ekol']);
   });
 });
 
 describe('lexicon hygiene', () => {
-  const all = [...COMMON, ...GULF, ...EGYPTIAN];
+  const all = [...COMMON, ...NAMES, ...GULF, ...EGYPTIAN];
   it('has lowercase spellings only', () => {
     for (const [, ...variants] of all) for (const v of variants) expect(v).toBe(v.toLowerCase());
   });
@@ -120,7 +128,7 @@ describe('lexicon hygiene', () => {
     expect(clash).toEqual([]);
   });
   it('does not map the same spelling to two words within one list', () => {
-    for (const list of [COMMON, GULF, EGYPTIAN]) {
+    for (const list of [COMMON, NAMES, GULF, EGYPTIAN]) {
       const seen = new Map<string, string>();
       const dupes: string[] = [];
       for (const [ar, ...variants] of list) {

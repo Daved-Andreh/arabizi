@@ -1,0 +1,29 @@
+name: Wrong conversion
+description: A word or sentence came out wrong
+title: "Wrong conversion: "
+labels: ["wrong conversion"]
+body:
+  - type: textarea
+    id: typed
+    attributes:
+      label: I typed
+      placeholder: kifak, shou 3am ta3mel?
+    validations:
+      required: true
+  - type: textarea
+    id: got
+    attributes:
+      label: I got
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: It should be
+    validations:
+      required: true
+  - type: dropdown
+    id: dialect
+    attributes:
+      label: Dialect
+      options: [Levantine, Gulf, Egyptian, Standard Arabic, Other]
