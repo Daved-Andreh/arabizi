@@ -183,7 +183,7 @@
     ["بدون", "bidoun", "bidun", "bdoun"]
   ],
   "lebanese": [
-    ["صار", "sar", "sa2ar"],
+    ["صار", "sar", "saar"],
     ["صاير", "sayer", "sayir"],
     ["منتلاقى", "mnetla2a", "mnetle2a", "mnetle2e"],
     ["كاسة", "kase", "kese", "kasse"],
@@ -539,7 +539,22 @@
     ["سافا", "cava", "sava"],
     ["وي", "oui", "wee"],
     ["باردون", "pardon"],
-    ["شيري", "cherie", "sheri"]
+    ["شيري", "cherie", "sheri"],
+    ["فتة", "fatteh", "fatte"],
+    ["ورق", "warak", "wara2"],
+    ["عنب", "3enab", "enab"],
+    ["مجدرة", "mjaddara", "mjaddra", "majdara"],
+    ["كعك", "ka3k", "kaak"],
+    ["فول", "foul", "fool"],
+    ["الحمرا", "hamra"],
+    ["الاشرفية", "ashrafieh", "achrafieh"],
+    ["البترون", "batroun"],
+    ["النبطية", "nabatieh", "nabatiye"],
+    ["طرابلس", "trablus", "tarabulus"],
+    ["فرن", "ferran", "fourn"],
+    ["لحام", "la77am", "lahham"],
+    ["خضرجي", "5odarji", "khodarji"],
+    ["بقالة", "ba2ale", "be2ale"]
   ],
   "names": [
     ["فادي", "fadi"],
