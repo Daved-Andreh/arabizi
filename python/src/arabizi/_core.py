@@ -6,15 +6,16 @@ import re
 from dataclasses import dataclass
 from functools import lru_cache
 from importlib import resources
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Tuple, TypedDict
 
 DIALECTS = ("levantine", "gulf", "egyptian", "msa")
 
 # ---------------------------------------------------------------- lexicon
 
-def _load_data() -> dict:
+def _load_data() -> Dict[str, List[List[str]]]:
     with resources.files("arabizi").joinpath("lexicon.json").open(encoding="utf-8") as f:
-        return json.load(f)
+        data: Dict[str, List[List[str]]] = json.load(f)
+        return data
 
 
 _DATA = _load_data()
@@ -39,7 +40,7 @@ class _Lexicon:
     max_phrase_words: int
 
 
-def _order(dialect: str):
+def _order(dialect: str) -> List[List[List[str]]]:
     # The chosen dialect's list comes first, so it wins when a spelling appears in several lists.
     if dialect == "gulf":
         return [GULF, COMMON, NAMES, LEBANESE, EGYPTIAN]
@@ -356,10 +357,11 @@ def to_arabic(
             lower = value.lower()
             nxt = tokens[i + 1] if i + 1 < len(tokens) else None
             after = tokens[i + 2] if i + 2 < len(tokens) else None
-            joins = nxt is not None and nxt[0] == "space" and nxt[1] == " " and after is not None and after[0] == "latin"
+            sep = nxt[1] if nxt is not None and nxt[0] == "space" else ""
+            joins = sep == " " and after is not None and after[0] == "latin"
             if joins and (lower in _ARTICLE or lower in _ATTACHING) and lower not in custom:
                 pending_prefix += "ال" if lower in _ARTICLE else _ATTACHING[lower]
-                pending_raw += value + nxt[1]
+                pending_raw += value + sep
                 i += 2
                 continue
             ar = _convert_word(value, dialect, keep_english, lex, custom)
@@ -591,7 +593,15 @@ def to_arabizi(
 _ARABIZI_DIGIT = re.compile(r"[a-z][2356789]|[2356789][a-z]", re.I)
 
 
-def arabizi_score(text: str) -> dict:
+class ArabiziScore(TypedDict):
+    """What arabizi_score returns."""
+
+    score: float
+    words: int
+    arabizi_words: List[str]
+
+
+def arabizi_score(text: str) -> ArabiziScore:
     """Score how much of a text is written in Arabizi.
 
     Returns {"score": 0..1, "words": int, "arabizi_words": [...]}.

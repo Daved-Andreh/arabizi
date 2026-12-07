@@ -48,3 +48,10 @@ def test_detection():
     assert not is_arabizi("how are you today")
     assert not is_arabizi("see you at 3pm on the 2nd")
     assert arabizi_score("ana 3am ekol pizza")["arabizi_words"] == ["ana", "3am", "ekol"]
+
+
+def test_py_typed_marker_ships_with_the_package():
+    import arabizi
+
+    marker = Path(arabizi.__file__).parent / "py.typed"
+    assert marker.is_file(), "py.typed must ship so type checkers use the package's hints"

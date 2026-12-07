@@ -2,11 +2,12 @@
 import argparse
 import re
 import sys
+from typing import Optional, Sequence
 
 from . import to_arabic, to_arabizi
 
 
-def main(argv=None) -> int:
+def main(argv: Optional[Sequence[str]] = None) -> int:
     p = argparse.ArgumentParser(prog="arabizi", description="Convert Arabizi to Arabic, or Arabic to Arabizi (direction is detected).")
     p.add_argument("text", nargs="*", help="text to convert (reads stdin when empty)")
     p.add_argument("-d", "--dialect", default="levantine", choices=["levantine", "gulf", "egyptian", "msa"])
