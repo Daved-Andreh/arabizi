@@ -5,6 +5,8 @@ export interface ToArabicOptions {
   dialect?: Dialect;
   /** Leave common English words (and words that look English) untouched. Default: true. */
   keepEnglish?: boolean;
+  /** Leave common French words and phrases in Latin script. Default: true. */
+  keepFrench?: boolean;
   /** Convert ? , ; to ؟ ، ؛ . Default: true. */
   arabicPunctuation?: boolean;
   /** Extra or overriding words: { arabizi: arabic }. */

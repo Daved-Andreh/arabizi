@@ -59,6 +59,16 @@ describe('toArabic', () => {
     expect(toArabic('fadi ra7', { words: { fadi: 'فادي' } })).toBe('فادي رح');
   });
 
+  it('keeps French phrases in Latin script', () => {
+    expect(toArabic("c'est pas grave")).toBe("c'est pas grave");
+    expect(toArabic('on se voit demain')).toBe('on se voit demain');
+    expect(toArabic('merci ktir')).toBe('ميرسي كتير');
+  });
+
+  it('can transliterate French when keepFrench is false', () => {
+    expect(toArabic("c'est pas grave", { keepFrench: false })).toMatch(/[\u0600-\u06FF]/);
+  });
+
   it('can leave punctuation alone', () => {
     expect(toArabic('kifak?', { arabicPunctuation: false })).toBe('كيفك?');
   });

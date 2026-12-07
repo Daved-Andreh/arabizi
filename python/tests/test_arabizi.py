@@ -36,6 +36,16 @@ def test_options():
     assert romanize_word("كِتَاب") == "kitab"
 
 
+def test_keeps_french_in_latin_script():
+    assert to_arabic("c'est pas grave") == "c'est pas grave"
+    assert to_arabic("on se voit demain") == "on se voit demain"
+    assert to_arabic("merci ktir") == "ميرسي كتير"
+
+
+def test_can_transliterate_french_when_disabled():
+    assert to_arabic("c'est pas grave", keep_french=False) != "c'est pas grave"
+
+
 def test_rules():
     assert transliterate_word("flous") == "فلوس"
     assert transliterate_word("3arabia") == "عربية"

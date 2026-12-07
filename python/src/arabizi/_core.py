@@ -88,6 +88,37 @@ whatsapp google instagram insta facebook fb tiktok snap snapchat youtube netflix
 _ENGLISH_SUFFIXES = re.compile(r"(tion|sion|ment|ness|ing|ed|ly|ful|less|able|ible)$")
 
 
+FRENCH_WORDS = frozenset(
+    """
+je tu il elle on nous vous ils elles me te se lui leur moi toi
+le la les un une des de du et ou mais pas ne que qui quoi dont
+est suis es sommes etes êtes sont ai as avons avez ont
+cest c'est jai j'ai
+bien tres très grave demain hier aujourdhui soir matin nuit jour semaine mois annee
+merci salut bonjour bonsoir coucou oui non
+comme avec pour dans sur sous entre chez sans
+aussi encore toujours jamais rien tout tous toute toutes
+mon ma mes ton ta tes son sa ses notre votre leurs
+ce cet cette ces ca ça
+voir vois voit voyons allons va vas vais fait faire fais dit dire
+peux peut veux veut sais sait
+beaucoup peu plus moins
+voiture maison travail temps chose choses
+daccord d'accord
+quand comment pourquoi parce
+jeune vieux grand petit bon mauvais
+""".split()
+)
+
+
+def looks_french(word: str) -> bool:
+    w = word.lower()
+    if w in FRENCH_WORDS:
+        return True
+    head = w.split("'")[0]
+    return head != w and head in FRENCH_WORDS
+
+
 def looks_english(word: str) -> bool:
     w = word.lower()
     if w in ENGLISH_WORDS:
@@ -300,7 +331,14 @@ def _collapse(w: str, keep: int) -> str:
     return re.sub(r"([a-z])\1{2,}", lambda m: m.group(1) * keep, w)
 
 
-def _convert_word(raw: str, dialect: str, keep_english: bool, lex: Dict[str, str], custom: Dict[str, str]) -> Optional[str]:
+def _convert_word(
+    raw: str,
+    dialect: str,
+    keep_english: bool,
+    lex: Dict[str, str],
+    custom: Dict[str, str],
+    keep_french: bool = True,
+) -> Optional[str]:
     lower = raw.lower()
     if re.fullmatch(r"[0-9]+", lower):
         return None
@@ -315,6 +353,8 @@ def _convert_word(raw: str, dialect: str, keep_english: bool, lex: Dict[str, str
     if _NUMBER_UNIT.match(lower):
         return None
     if keep_english and looks_english(lower):
+        return None
+    if keep_french and looks_french(lower):
         return None
     base = _collapse(lower, 2)
     for p, ar in _AR_PREFIXES:
@@ -334,6 +374,7 @@ def to_arabic(
     text: str,
     dialect: str = "levantine",
     keep_english: bool = True,
+    keep_french: bool = True,
     arabic_punctuation: bool = True,
     words: Optional[Dict[str, str]] = None,
 ) -> str:
@@ -362,7 +403,7 @@ def to_arabic(
                 pending_raw += value + nxt[1]
                 i += 2
                 continue
-            ar = _convert_word(value, dialect, keep_english, lex, custom)
+            ar = _convert_word(value, dialect, keep_english, lex, custom, keep_french)
             if ar is None:
                 out += pending_raw + value
                 last_was_arabic = False
