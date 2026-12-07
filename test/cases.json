@@ -28,7 +28,9 @@
     ["ahlan w sahlan bi lebnen", "اهلا وسهلا بلبنان"],
     ["el meeting ba3d el dohr, ok?", "el meeting بعد الضهر، ok?"],
     ["check https://example.com w @rami", "check https://example.com و @rami"],
-    ["ana jeye 3pm", "انا جاي 3pm"]
+    ["ana jeye 3pm", "انا جاي 3pm"],
+    ["bade fatteh w mjaddara mn el ferran", "بدي فتة ومجدرة من الفرن"],
+    ["jebt ka3k w 3enab mn el ba2ale", "جبت كعك وعنب من البقالة"]
   ],
   "toArabicGulf": [
     ["shlonak? zein wayed", "شلونك؟ زين وايد"],
