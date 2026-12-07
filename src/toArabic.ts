@@ -1,4 +1,5 @@
 import { looksEnglish } from './english.js';
+import { looksFrench } from './french.js';
 import { getLexicon } from './index-lexicon.js';
 import { tokenize } from './tokenize.js';
 import type { Dialect, ToArabicOptions } from './types.js';
@@ -195,6 +196,7 @@ function collapseRepeats(w: string, max: number): string {
 interface WordContext {
   dialect: Dialect;
   keepEnglish: boolean;
+  keepFrench: boolean;
   lex: Map<string, string>;
   custom: Map<string, string>;
 }
@@ -212,6 +214,7 @@ function convertWord(raw: string, ctx: WordContext): string | null {
   // 2nd, 5pm, 10k ... are not Arabizi.
   if (/^[0-9]+(st|nd|rd|th|am|pm|k|m|h|s|x|g|gb|mb)$/.test(lower)) return null;
   if (ctx.keepEnglish && looksEnglish(lower)) return null;
+  if (ctx.keepFrench && looksFrench(lower)) return null;
 
   const base = collapseRepeats(lower, 2);
   for (const [p, ar] of PREFIXES) {
@@ -235,6 +238,7 @@ export function toArabic(text: string, options: ToArabicOptions = {}): string {
   const ctx: WordContext = {
     dialect,
     keepEnglish: options.keepEnglish ?? true,
+    keepFrench: options.keepFrench ?? true,
     lex: getLexicon(dialect).toArabic,
     custom: new Map(Object.entries(options.words ?? {}).map(([k, v]) => [k.toLowerCase(), v])),
   };
