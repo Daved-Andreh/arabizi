@@ -34,6 +34,11 @@
     ["shlonak? zein wayed", "شلونك؟ زين وايد"],
     ["8al galbi", "قال قلبي"]
   ],
+  "toArabicEgyptian": [
+    ["fen el 3arabeya?", "فين العربية؟"],
+    ["ana gay men el shoghl bardo", "انا جي من الشغل برضو"],
+    ["el bet gowwa w el 3arabeya barra", "البيت جوه والعربية بره"]
+  ],
   "toArabizi": [
     ["كيفك، شو عم تعمل؟", "kifak, shou 3am ta3mel?"],
     ["مرحبا حبيبي", "marhaba 7abibi"],

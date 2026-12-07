@@ -19,6 +19,11 @@ def test_to_arabic_gulf(src, expected):
     assert to_arabic(src, dialect="gulf") == expected
 
 
+@pytest.mark.parametrize("src,expected", CASES["toArabicEgyptian"])
+def test_to_arabic_egyptian(src, expected):
+    assert to_arabic(src, dialect="egyptian") == expected
+
+
 @pytest.mark.parametrize("src,expected", CASES["toArabizi"])
 def test_to_arabizi(src, expected):
     assert to_arabizi(src) == expected

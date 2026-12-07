@@ -7,6 +7,7 @@ import { arabiziScore, isArabizi, romanizeWord, toArabic, toArabizi, translitera
 describe('shared cases (test/cases.json)', () => {
   it.each(cases.toArabic)('toArabic: %s', (input, expected) => expect(toArabic(input)).toBe(expected));
   it.each(cases.toArabicGulf)('toArabic gulf: %s', (input, expected) => expect(toArabic(input, { dialect: 'gulf' })).toBe(expected));
+  it.each(cases.toArabicEgyptian)('toArabic egyptian: %s', (input, expected) => expect(toArabic(input, { dialect: 'egyptian' })).toBe(expected));
   it.each(cases.toArabizi)('toArabizi: %s', (input, expected) => expect(toArabizi(input)).toBe(expected));
   it.each(cases.toArabiziGulf)('toArabizi gulf: %s', (input, expected) => expect(toArabizi(input, { dialect: 'gulf' })).toBe(expected));
 });
